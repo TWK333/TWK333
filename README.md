@@ -16,11 +16,4 @@ I'm **Tang Wai Kit**, a full-stack developer from Malaysia. I like building thin
   <img width="100%" src="./art/skills.gif" alt="Four pixel-art trains carry my tools. Languages: TypeScript, JavaScript, Go, Python and Java. Web and mobile: React, Vue, Next.js, React Native and Expo. Backend: Node.js, NestJS, Gin, FastAPI and Docker. Data: PostgreSQL, MySQL, Redis, MongoDB and Prisma.">
 </picture>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/TWK333/TWK333/city/city.png">
-  <img width="100%" src="https://raw.githubusercontent.com/TWK333/TWK333/city/city.gif" alt="Line 333 passes through a skyline of my last 30 days of GitHub contributions. Taller, brighter buildings mark busier days.">
-</picture>
-
-Each building is a day on my [GitHub calendar](https://github.com/TWK333#year-list-container). The lights come on when I contribute. The newest day is on the right.
-
 [Browse all my repositories →](https://github.com/TWK333?tab=repositories)
