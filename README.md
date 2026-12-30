@@ -7,12 +7,19 @@ I'm **Tang Wai Kit**, a full-stack developer from Malaysia. I like building thin
 
 [Visit my portfolio](https://tangwaikit.vercel.app/) · [Connect on LinkedIn](https://www.linkedin.com/in/wai-kit-tang-6873b4315/)
 
-<img width="100%" src="./art/stops.png" alt="Line 333 stops at Wat2Wear, IBetter and Portfolio OS.">
+### My tech stack
 
-**Pick a stop** to see how I solved a problem in the code.
+<picture>
+  <source media="(max-width: 640px)" srcset="./art/skills-mobile.png">
+  <img width="100%" src="./art/skills.png" alt="Four pixel-art trains carry my tools. Languages: TypeScript, JavaScript, Go, Python and Java. Web and mobile: React, Vue, Next.js, React Native and Expo. Backend: Node.js, NestJS, Gin, FastAPI and Docker. Data: PostgreSQL, MySQL, Redis, MongoDB and Prisma.">
+</picture>
+
+### Stories from the workshop
+
+Open a project to see one engineering decision behind it.
 
 <details>
-<summary><strong>01 &nbsp; Where does the shirt land?</strong> &nbsp; · &nbsp; React Native, Expo, Reanimated</summary>
+<summary><strong>Wat2Wear &nbsp; / &nbsp; Where does the shirt land?</strong> &nbsp; · &nbsp; React Native, Expo, Reanimated</summary>
 
 In **Wat2Wear**, you can drag, rotate and resize clothes to plan an outfit. A shirt that fit a second ago can end up outside the canvas after a rotation.
 
@@ -23,7 +30,7 @@ I let the gesture finish, then calculate the shirt’s new bounds and slide it b
 </details>
 
 <details>
-<summary><strong>02 &nbsp; Where did that one sen go?</strong> &nbsp; · &nbsp; TypeScript, Next.js, Prisma</summary>
+<summary><strong>IBetter &nbsp; / &nbsp; Where did that one sen go?</strong> &nbsp; · &nbsp; TypeScript, Next.js, Prisma</summary>
 
 **IBetter** turns a photo or a message into an editable invoice. The part I care about most is the tiny number at the bottom. A one-sen difference between the preview and the saved invoice is enough to lose someone’s trust.
 
@@ -34,7 +41,7 @@ I use decimal arithmetic for discounts and Malaysian sales and service tax, roun
 </details>
 
 <details>
-<summary><strong>03 &nbsp; Can I redesign my site without rewriting it?</strong> &nbsp; · &nbsp; Next.js, Three.js, MongoDB</summary>
+<summary><strong>Portfolio OS &nbsp; / &nbsp; Can I redesign my site without rewriting it?</strong> &nbsp; · &nbsp; Next.js, Three.js, MongoDB</summary>
 
 I wanted to try wildly different layouts without maintaining three copies of every project. **Portfolio OS** gives all three designs the same content from MongoDB.
 
@@ -44,8 +51,4 @@ I can switch designs, preview the result at phone and desktop widths, and publis
 
 </details>
 
-### Beyond the three stops
-
-I also build **React** and **Vue 3** dashboards with **ECharts**. I like making a filtered view shareable down to the last dropdown, so the next person can open a link and see exactly what I saw.
-
-On the other side of the request, I write **Go** services with **Gin**, query **MySQL** and **BigQuery**, and use **Redis** for coordination. One of my favourite backend problems is deciding what happens when two people try to edit the same order at once.
+[Browse all my repositories →](https://github.com/TWK333?tab=repositories)
