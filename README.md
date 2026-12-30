@@ -10,44 +10,33 @@ I'm **Tang Wai Kit**, a full-stack developer from Malaysia. I like building thin
 ### My tech stack
 
 <picture>
-  <source media="(max-width: 640px)" srcset="./art/skills-mobile.png">
-  <img width="100%" src="./art/skills.png" alt="Four pixel-art trains carry my tools. Languages: TypeScript, JavaScript, Go, Python and Java. Web and mobile: React, Vue, Next.js, React Native and Expo. Backend: Node.js, NestJS, Gin, FastAPI and Docker. Data: PostgreSQL, MySQL, Redis, MongoDB and Prisma.">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="./art/skills-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./art/skills.png">
+  <source media="(max-width: 640px)" srcset="./art/skills-mobile.gif">
+  <img width="100%" src="./art/skills.gif" alt="Four pixel-art trains carry my tools. Languages: TypeScript, JavaScript, Go, Python and Java. Web and mobile: React, Vue, Next.js, React Native and Expo. Backend: Node.js, NestJS, Gin, FastAPI and Docker. Data: PostgreSQL, MySQL, Redis, MongoDB and Prisma.">
 </picture>
 
-### Stories from the workshop
+### The last seat on Line 333
 
-Open a project to see one engineering decision behind it.
+Two passengers tap **Book** at the same time. Both screens say seat 7A is free.
 
-<details>
-<summary><strong>Wat2Wear &nbsp; / &nbsp; Where does the shirt land?</strong> &nbsp; · &nbsp; React Native, Expo, Reanimated</summary>
-
-In **Wat2Wear**, you can drag, rotate and resize clothes to plan an outfit. A shirt that fit a second ago can end up outside the canvas after a rotation.
-
-I let the gesture finish, then calculate the shirt’s new bounds and slide it back just far enough to keep it in view. Behind the editor, a Python service removes photo backgrounds and a NestJS API stores garment details in PostgreSQL.
-
-[Explore the mobile app](https://github.com/TWK333/Wat2Wear_Mobile) · [Follow a photo through the API](https://github.com/TWK333/Wat2Wear_Backend)
-
-</details>
+I love this kind of bug. You can test the button a hundred times on your own and never see it.
 
 <details>
-<summary><strong>IBetter &nbsp; / &nbsp; Where did that one sen go?</strong> &nbsp; · &nbsp; TypeScript, Next.js, Prisma</summary>
+<summary><strong>How would I keep them from getting the same seat?</strong></summary>
 
-**IBetter** turns a photo or a message into an editable invoice. The part I care about most is the tiny number at the bottom. A one-sen difference between the preview and the saved invoice is enough to lose someone’s trust.
+I’d let the database decide. For a single journey, I’d give each seat one row and try to claim it in a single update.
 
-I use decimal arithmetic for discounts and Malaysian sales and service tax, round each line to the nearest sen, then recalculate on the server when the invoice is saved.
+```sql
+UPDATE seats
+SET passenger_id = $1
+WHERE journey_id = $2 AND seat = '7A' AND passenger_id IS NULL
+RETURNING seat;
+```
 
-[Explore IBetter](https://github.com/TWK333/IBetter)
+In PostgreSQL, the second update waits for the first. If the first booking commits, the second gets no row back. That’s my cue to refresh the seat map and offer another spot.
 
-</details>
-
-<details>
-<summary><strong>Portfolio OS &nbsp; / &nbsp; Can I redesign my site without rewriting it?</strong> &nbsp; · &nbsp; Next.js, Three.js, MongoDB</summary>
-
-I wanted to try wildly different layouts without maintaining three copies of every project. **Portfolio OS** gives all three designs the same content from MongoDB.
-
-I can switch designs, preview the result at phone and desktop widths, and publish from my own editor without a redeploy. That leaves more time to play with the skyline.
-
-[Visit the site](https://tangwaikit.vercel.app/) · [Explore the source](https://github.com/TWK333/portfolio)
+My favourite part is writing the test. Send both requests together, then check that exactly one passenger gets a ticket.
 
 </details>
 
