@@ -16,28 +16,4 @@ I'm **Tang Wai Kit**, a full-stack developer from Malaysia. I like building thin
   <img width="100%" src="./art/skills.gif" alt="Four pixel-art trains carry my tools. Languages: TypeScript, JavaScript, Go, Python and Java. Web and mobile: React, Vue, Next.js, React Native and Expo. Backend: Node.js, NestJS, Gin, FastAPI and Docker. Data: PostgreSQL, MySQL, Redis, MongoDB and Prisma.">
 </picture>
 
-### The last seat on Line 333
-
-Two passengers tap **Book** at the same time. Both screens say seat 7A is free.
-
-I love this kind of bug. You can test the button a hundred times on your own and never see it.
-
-<details>
-<summary><strong>How would I keep them from getting the same seat?</strong></summary>
-
-I’d let the database decide. For a single journey, I’d give each seat one row and try to claim it in a single update.
-
-```sql
-UPDATE seats
-SET passenger_id = $1
-WHERE journey_id = $2 AND seat = '7A' AND passenger_id IS NULL
-RETURNING seat;
-```
-
-In PostgreSQL, the second update waits for the first. If the first booking commits, the second gets no row back. That’s my cue to refresh the seat map and offer another spot.
-
-My favourite part is writing the test. Send both requests together, then check that exactly one passenger gets a ticket.
-
-</details>
-
 [Browse all my repositories →](https://github.com/TWK333?tab=repositories)
